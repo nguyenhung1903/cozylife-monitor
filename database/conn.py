@@ -31,7 +31,6 @@ class DatabaseConnection():
         now = datetime.datetime.now(tz_vn)
         create_time = now.isoformat(timespec="seconds")
         update_time = now.isoformat(timespec="seconds")
-        
         return create_time, update_time
     
     def save_sample(self, ts: int, power: float, is_on, dt: int) -> None:

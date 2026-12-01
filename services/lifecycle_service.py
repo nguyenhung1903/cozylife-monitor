@@ -18,7 +18,6 @@ class LifecycleService:
                 ORDER BY create_time DESC
                 LIMIT 1;
             """).fetchone()
-
             previous_time = previous[0] if previous else None
             create_time, update_time = self.dbConn._get_current_time()
             startup_time = create_time
@@ -31,7 +30,6 @@ class LifecycleService:
                 )
                 VALUES (?, ?, ?, ?)
             """, (previous_time, startup_time, create_time, update_time))
-            
             self.discordBot.notify_shutdown_event(shutdown_time=previous_time, startup_time=startup_time)
 
     def get_history(self, max_history = 10):

@@ -70,15 +70,15 @@ class DiscordBotService:
     def datetime_format(self,dt):
         new_dt = datetime.fromisoformat(dt)
         return new_dt
-        
-    def notify_shutdown_event(self, shutdown_time, startup_time):
+    
+    def notify_shutdown_process(self, shutdown_time, startup_time):
         shutdown_time = self.datetime_format(shutdown_time)
         startup_time = self.datetime_format(startup_time)
         
         duration = startup_time - shutdown_time
         duration_seconds = int(duration.total_seconds())
 
-        embed = discord.Embed(title="SYSTEM STATUS",color=discord.Color.dark_grey())
+        embed = discord.Embed(title="SYSTEM STATUS",color=discord.Color.red())
 
         embed.description = (
             f"The system went down "
@@ -91,6 +91,22 @@ class DiscordBotService:
         embed.add_field(name="Duration",value=f"`{duration_seconds} s`",inline=True)
         self.send_discord_bot_embed(embed)
         
+    def notify_startup_process(self, startup_time):
+        startup_time = self.datetime_format(startup_time)
+        embed = discord.Embed(title="SYSTEM STATUS",color=discord.Color.green())
+        embed.description = (
+            f"The system started at "
+            f"**{startup_time.strftime('%I:%M:%S %p')}**."
+        )
+        embed.add_field(name="Date",value=startup_time.strftime("%b %d, %Y"),inline=True)
+        self.send_discord_bot_embed(embed)
+        
+    def notify_shutdown_event(self, shutdown_time, startup_time):
+        if shutdown_time != None:
+            self.notify_shutdown_process(shutdown_time=shutdown_time, startup_time=startup_time)
+        else:
+            self.notify_startup_process(startup_time=startup_time)
+
 if __name__ == "__main__":
     from dotenv import load_dotenv
     load_dotenv("../.env")

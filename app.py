@@ -6,28 +6,14 @@ from typing import Literal
 from database.conn import DatabaseConnection
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
-from modules.smartplug import SmartPlug
-from services.electronic_sampler import ElectronicSamplerService
-from services.monitor_service import MonitorService
-from services.lifecycle_service import LifecycleService
-from services.discordbot_service import DiscordBotService
-from configs import envParams, verParams
+from configs import verParams, envParams
+from services.constructor import monitorService, electronicSampler, lifecycleService
 
-log = logging.getLogger("smart_plug")
-
-plug = SmartPlug(ip = envParams.SMART_PLUG_DEVICE.IP, port=envParams.SMART_PLUG_DEVICE.PORT)
-dbConn = DatabaseConnection(db_path= envParams.DATABASE.DB_PATH)
-discordBot = DiscordBotService(token=envParams.DISCORD.BOT.TOKEN,channel_id=envParams.DISCORD.BOT.CHANNEL_ID,logger=log)
-elecSampler = ElectronicSamplerService(dbConn=dbConn, plug = plug, log=log)
-monitorService = MonitorService(dbConn = dbConn)
-lifecycleService = LifecycleService(dbConn=dbConn, discordBot=discordBot)
-
-# --------------------------------------------------------------------- API
 app = FastAPI(
     title=verParams.TITLE,
     description=verParams.DESCRIPTION,
     version=verParams.VERSION,
-    lifespan=elecSampler.lifespan,
+    lifespan=electronicSampler.lifespan,
 )
 
 @app.get("/")
@@ -41,7 +27,7 @@ def dashboard():
 
 @app.get("/api/smart-plug")
 def get_plug():
-    latest = elecSampler.latest
+    latest = electronicSampler.latest
     if latest is None:
         raise HTTPException(status_code=503, detail="No reading yet")
     if "error" in latest:
