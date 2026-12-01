@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from typing import Literal
 from contextlib import closing
 from fastapi import Query
-from configs import envParams, schemaParams
+from configs import envParams, schemaParams, reportParams
 
 class MonitorService():
     def __init__(self, dbConn):
@@ -69,7 +69,7 @@ class MonitorService():
                 "to": to,     # Bucket end (exclusive)
                 "avg": round(e / s, 2) if s else None,
                 "max": round(p, 2) if s else None,
-                "kwh": round(e / 3_600_000, 4) if s else None,
+                "kwh": round(e / reportParams.WATT_SECONDS_PER_KWH, 4) if s else None,
             })
 
         return {
@@ -81,7 +81,7 @@ class MonitorService():
                 "avg": round(total_ws / total_s, 2) if total_s else None,
                 "peak": round(top, 2) if top is not None else None,
                 # Watt-seconds -> kWh (estimated by adding up the stored readings)
-                "energy_kwh": round(total_ws / 3_600_000, 4),
+                "energy_kwh": round(total_ws / reportParams.WATT_SECONDS_PER_KWH, 4),
                 "has_data": total_s > 0,
             },
         }

@@ -17,6 +17,7 @@
           python312Packages.uvicorn
           python312Packages.python-dotenv
           python312Packages.pydantic
+          python312Packages.pytest
         ];
       };
     };

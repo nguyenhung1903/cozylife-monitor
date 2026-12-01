@@ -14,7 +14,6 @@ envParams = {
     "SMART_PLUG_DEVICE": {
         "IP": os.getenv("SMART_PLUG_IP", "192.168.1.100"),
         "PORT": int(os.getenv("SMART_PLUG_PORT", "5555")),
-        
     },
     
     "SAMPLER": {

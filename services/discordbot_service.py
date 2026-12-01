@@ -74,7 +74,7 @@ class DiscordBotService:
     def notify_shutdown_process(self, shutdown_time, startup_time):
         shutdown_time = self.datetime_format(shutdown_time)
         startup_time = self.datetime_format(startup_time)
-        
+        print(shutdown_time, startup_time)
         duration = startup_time - shutdown_time
         duration_seconds = int(duration.total_seconds())
 

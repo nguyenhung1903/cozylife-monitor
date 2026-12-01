@@ -4,7 +4,7 @@ import random
 import time
 from datetime import datetime, timezone
 
-DB_PATH = "database/smartplug-monitor_dummy.db"
+DB_PATH = "database/smartplug-monitor-test.db"
 
 DAYS = 30
 SAMPLE_INTERVAL = 60  # seconds
