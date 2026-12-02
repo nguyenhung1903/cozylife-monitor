@@ -10,12 +10,15 @@ The system collects real-time power readings, maintains historical consumption r
 
 **Discord Notifications:**
 - When the system starts
+
 ![DiscordMessageStart](./static/images/discord-msg-start.png)
 
 - When the system shuts down and restarts
+
 ![DiscordMessageShutdownRestart](./static/images/discord-msg-shutdown-and-restart.png)
 
 - Scheduled reports (weekly, monthly, and yearly)
+
 ![DiscordMessage-scheduler-report](./static/images/discrod-msg-scheduler-report.png)
 
 ## Features
@@ -50,12 +53,22 @@ The system collects real-time power readings, maintains historical consumption r
 
 ### 4. Web Dashboard
 
-- Real-time power monitoring.
-- Current device operating status.
-- Minimum, average, and maximum power statistics.
-- Interactive historical power consumption charts.
+- Real-time power consumption monitoring.
+- Current smart plug operating status.
+- Minimum, average, and maximum power consumption statistics.
+- Interactive charts for historical power consumption.
 - System shutdown and restart history.
 - Responsive interface with light and dark theme support.
+
+### 5. Scheduled Reports
+
+- Automated weekly electricity consumption reports.
+- Automated monthly electricity consumption reports.
+- Automated yearly electricity consumption reports.
+- Energy consumption (kWh) and estimated electricity costs (VND).
+- Peak power consumption statistics.
+- Automated Discord notifications for scheduled reports.
+
 
 ## Architecture
 
