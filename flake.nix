@@ -18,6 +18,7 @@
           python312Packages.python-dotenv
           python312Packages.pydantic
           python312Packages.pytest
+          python312Packages.apscheduler
         ];
       };
     };

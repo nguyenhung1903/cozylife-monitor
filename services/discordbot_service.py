@@ -3,6 +3,7 @@ import asyncio
 import os
 import logging
 from datetime import datetime
+from configs import reportParams
 
 
 class DiscordBotService:
@@ -74,7 +75,6 @@ class DiscordBotService:
     def notify_shutdown_process(self, shutdown_time, startup_time):
         shutdown_time = self.datetime_format(shutdown_time)
         startup_time = self.datetime_format(startup_time)
-        print(shutdown_time, startup_time)
         duration = startup_time - shutdown_time
         duration_seconds = int(duration.total_seconds())
 
@@ -106,7 +106,44 @@ class DiscordBotService:
             self.notify_shutdown_process(shutdown_time=shutdown_time, startup_time=startup_time)
         else:
             self.notify_startup_process(startup_time=startup_time)
+    
+    def notify_electricity_report(self, report, report_type):
+        embed = discord.Embed(title=f"{report_type.upper()} ELECTRICITY REPORT",color=discord.Color.dark_gray())
 
+        if report_type != reportParams.REPORT_TYPES.YEARLY:
+            embed.description = (
+                f"**{report_type.capitalize()} {report[report_type]} - {report['year']}**\n"
+                f"{report['start_date']} → {report['end_date']}"
+            )
+        else:
+            embed.description = (
+                f"**{report_type.capitalize()} {report[report_type]}**\n"
+                f"{report['start_date']} → {report['end_date']}"
+            )
+        
+        embed.add_field(
+            name="Energy Consumption",
+            value=f"**{report['energy_kwh']:.3f} kWh**",
+            inline=True
+        )
+
+        embed.add_field(
+            name="Total Cost",
+            value=f"**{report['total_cost']:,.0f} {report['price_type']}**",
+            inline=True
+        )
+
+        embed.add_field(
+            name="Peak Power",
+            value=f"**{report['peak']:.1f} W**",
+            inline=True
+        )
+
+        embed.set_footer(text=f"Electronic Monitor | {report_type.capitalize()}ly Report")
+
+        self.send_discord_bot_embed(embed)
+        
+            
 if __name__ == "__main__":
     from dotenv import load_dotenv
     load_dotenv("../.env")

@@ -7,7 +7,13 @@ reportParams = {
     "WATT_SECONDS_PER_KWH": 3_600_000,
     
     "PRICE_PER_KILOWATT": 3_500,
-    "PRICE_TYPE": "VND"
+    "PRICE_TYPE": "VND",
+
+    "REPORT_TYPES": {
+        "WEEKLY": "week",
+        "MONTHLY": "month",
+        "YEARLY": "year"
+    }
 }
 
 reportParams = dict_to_namespace(reportParams)

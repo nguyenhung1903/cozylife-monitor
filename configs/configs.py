@@ -34,7 +34,9 @@ envParams = {
             "TOKEN": os.getenv("DISCORD_BOT_TOKEN"),
             "CHANNEL_ID": int(os.getenv("DISCORD_BOT_CHANNEL_ID")),
         }
-    }
+    },
+    
+    "TIMEZONE": "Asia/Ho_Chi_Minh",
 }
 
 envParams = dict_to_namespace(envParams)

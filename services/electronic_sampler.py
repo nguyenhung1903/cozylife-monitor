@@ -32,7 +32,7 @@ class ElectronicSamplerService:
         window = []
         last_on = None
         next_save = time.time() + envParams.SAMPLER.SAVE_INTERVAL_S
-        next_purge = 0.0
+        # next_purge = 0.0
 
         while not stop.is_set():
             started = time.time()
@@ -79,17 +79,41 @@ class ElectronicSamplerService:
                     window = []
                     next_save = now + envParams.SAMPLER.SAVE_INTERVAL_S
 
-                if now >= next_purge:
-                    self.dbConn.purge_old()
-                    next_purge = now + 3600
+                # if now >= next_purge:
+                #     self.dbConn.purge_old()
+                #     next_purge = now + 3600
 
             except sqlite3.Error:
                 self.log.exception("Database error in sampler")
 
             stop.wait(max(0.0, envParams.SAMPLER.LIVE_INTERVAL_S - (time.time() - started)))
 
-    @asynccontextmanager
-    async def lifespan(self, app: FastAPI):
+    # @asynccontextmanager
+    # async def lifespan(self, app: FastAPI):
+    #     self.dbConn.init_db()
+
+    #     self._stop = threading.Event()
+
+    #     self._thread = threading.Thread(
+    #         target=self._sampler,
+    #         args=(self._stop,),
+    #         daemon=True,
+    #         name="plug-sampler"
+    #     )
+
+    #     self._thread.start()
+
+    #     self.log.info("Smart plug sampler started")
+
+    #     try:
+    #         yield
+    #     finally:
+    #         self._stop.set()
+    #         self._thread.join(timeout=5)
+
+    #         self.log.info("Smart plug sampler stopped")
+    
+    def start(self):
         self.dbConn.init_db()
 
         self._stop = threading.Event()
@@ -102,13 +126,22 @@ class ElectronicSamplerService:
         )
 
         self._thread.start()
-
         self.log.info("Smart plug sampler started")
 
+    def stop(self):
+        if self._stop is not None:
+            self._stop.set()
+
+        if self._thread is not None:
+            self._thread.join(timeout=5)
+
+        self.log.info("Smart plug sampler stopped")
+
+    @asynccontextmanager
+    async def lifespan(self, app: FastAPI):
+        self.start()
+        
         try:
             yield
         finally:
-            self._stop.set()
-            self._thread.join(timeout=5)
-
-            self.log.info("Smart plug sampler stopped")
+            self.stop()
