@@ -8,12 +8,13 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from configs import verParams, envParams
 from services.constructor import monitorService, electronicSampler, lifecycleService
+from services.lifespans import lifespan
 
 app = FastAPI(
     title=verParams.TITLE,
     description=verParams.DESCRIPTION,
     version=verParams.VERSION,
-    lifespan=electronicSampler.lifespan,
+    lifespan=lifespan,
 )
 
 @app.get("/")
