@@ -8,6 +8,16 @@ The system collects real-time power readings, maintains historical consumption r
 
 ![Demo](./static/images/demo.png)
 
+**Discord Notifications:**
+- When the system starts
+![DiscordMessageStart](./static/images/discord-msg-start.png)
+
+- When the system shuts down and restarts
+![DiscordMessageShutdownRestart](./static/images/discord-msg-shutdown-and-restart.png)
+
+- Scheduled reports (weekly, monthly, and yearly)
+![DiscordMessage-scheduler-report](./static/images/discrod-msg-scheduler-report.png)
+
 ## Features
 
 ### 1. Smart Plug Monitoring
