@@ -88,30 +88,6 @@ class ElectronicSamplerService:
 
             stop.wait(max(0.0, envParams.SAMPLER.LIVE_INTERVAL_S - (time.time() - started)))
 
-    # @asynccontextmanager
-    # async def lifespan(self, app: FastAPI):
-    #     self.dbConn.init_db()
-
-    #     self._stop = threading.Event()
-
-    #     self._thread = threading.Thread(
-    #         target=self._sampler,
-    #         args=(self._stop,),
-    #         daemon=True,
-    #         name="plug-sampler"
-    #     )
-
-    #     self._thread.start()
-
-    #     self.log.info("Smart plug sampler started")
-
-    #     try:
-    #         yield
-    #     finally:
-    #         self._stop.set()
-    #         self._thread.join(timeout=5)
-
-    #         self.log.info("Smart plug sampler stopped")
     
     def start(self):
         self.dbConn.init_db()
